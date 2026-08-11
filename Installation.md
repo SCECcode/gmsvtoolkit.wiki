@@ -69,7 +69,7 @@ The commands above will compile the codes in the GMSV Toolkit source distributio
 ```
 You should consider adding this to your bash_profile so that you don't have to retype them every time you want to use the GMSV Toolkit.
 
-After installing the GMSV Toolkit on their systems, users should confirm the code is built correctly by [running Unit and Acceptance Tests](./Running-Tests) before starting to use the code for research purposes.
+After installing the GMSV Toolkit on their systems, users should confirm the code is built correctly by [running Unit Tests](./Running-Tests) before starting to use the code for research purposes.
 
 ## Using the GMSV Toolkit inside a Docker Container
 
