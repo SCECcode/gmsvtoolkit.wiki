@@ -22,6 +22,11 @@ In the FAS GoF workflow, acceleration timeseries go through the FAS module where
 
 The diagram below illustrates the processing steps involved in the FAS processing workflow:
 
+| FAS Workflow |
+| :---: |
+| <img src="images/gmsvtoolkit_fas_workflow.png"> |
+| |
+
 <samp style="background: white; display: inline-block; padding: 10px;">
   <img src="images/gmsvtoolkit_fas_workflow.png" alt="FAS Workflow">
 </samp>
