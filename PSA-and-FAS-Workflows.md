@@ -8,13 +8,7 @@ As a brief summary, in the PSA GoF workflow, acceleration timeseries go through 
 
 The diagram below illustrates the processing steps involved in the PSA processing workflow:
 
-<table bgcolor="#FFFFFF">
-  <tr>
-    <td>
-      <img src="images/gmsvtoolkit_psa_workflow.png" alt="PSA Workflow">
-    </td>
-  </tr>
-</table>
+![PSA Workflow](images/gmsvtoolkit_psa_workflow.png)
 
 # FAS Workflow
 
@@ -22,11 +16,4 @@ In the FAS GoF workflow, acceleration timeseries go through the FAS module where
 
 The diagram below illustrates the processing steps involved in the FAS processing workflow:
 
-| FAS Workflow |
-| :---: |
-| <img src="images/gmsvtoolkit_fas_workflow.png"> |
-| |
-
-<samp style="background: white; display: inline-block; padding: 10px;">
-  <img src="images/gmsvtoolkit_fas_workflow.png" alt="FAS Workflow">
-</samp>
+![FAS Workflow](images/gmsvtoolkit_fas_workflow.png)
