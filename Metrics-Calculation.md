@@ -45,6 +45,8 @@ $ rotdxx.py --station-list nr_v19_06_2_3_stations.stl --input-dir bbp_results --
 
 The command above will calculate RotD50 (default mode) for each acceleration timeseries in the station list. The module will look for the acceleration files in the 'bbp_results' folder and will output the '.rd50' files in the 'sims_processed' folder.
 
+Per-station results from the 'rotdxx.py' module can be plotted using the 'plot_rotdxx.py' module. Results can also be aggregated using the 'psa_gof.py' module, and used to generate a PSA Goodness-of-Fit plot, as described in the [PSA and FAS Workflows page](./PSA-and-FAS-Workflows).
+
 ## fas.py
 
 The fas.py script computes the Fourier Amplitude Spectrum (FAS) from ground motion acceleration timeseries datasets to validate simulated seismograms against recorded observations. 
@@ -87,6 +89,8 @@ $ fas.py --station-list nr_v19_06_2_3_stations.stl --output-dir fas_output --lab
 ```
 
 In the example above, the 'fas.py' module will calculate FAS, EAS, and Smoothed EAS (SEAS) for each of the stations in the provided station list. The user specified two sets of timeseries, labeled '2354660' and 'obs', and a corresponding set of two input folder where the acceleration timeseries for these two data sets are located.
+
+Per-station results from the 'fas.py' module can be plotted using the 'plot_fas.py' module, and can be compared against other data with the 'plot_fas_comparison.py' module. Results can also be aggregated using the 'fas_eas_gof.py' and 'fas_seas_gof.py' modules, and used to generate FAS Goodness-of-Fit plots, as described in the [PSA and FAS Workflows page](./PSA-and-FAS-Workflows).
 
 ## rzz2015.py
 
@@ -176,6 +180,8 @@ The command above will calculate the GMM from the 'NGA-West 2' set and will crea
 0.0200  0.462712        0.536412        0.512667        0.552735
 ...
 ```
+
+Per-station results from the 'calc_gmpe.py' module can be plotted using the 'plot_gmpe.py' module. Results can also be aggregated using the 'gmpe_gof.py' module, and used to generate a PSA GMPE Goodness-of-Fit plot.
 
   # References
 
