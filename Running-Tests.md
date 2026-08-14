@@ -14,7 +14,7 @@ You can run the Unit tests with the following command:
  $ ./UnitTests.py
 ```
 
-The tests should begin and will take between 5-20 minutes to run, depending on your computer speed. At the end of each test, a "ok" should be printed if the test was successful. At the end, the program will print the number of tests that passed and the number of tests that failed. If a test has failed, first check that you have built the executables. You can rerun just the specific test that failed (test_<module>.py). If you can't determine the reason for the failure, contact software [at] scec.org for support.
+The tests should begin and will take between 5-20 minutes to run, depending on your computer speed. At the end of each test, a "ok" should be printed if the test was successful. At the end, the program will print the number of tests that passed and the number of tests that failed. If a test has failed, first check that you have built the executables. You can rerun just the specific test that failed (test_<module>.py). If you can't determine the reason for the failure, contact scec-software [at] usc.edu for support.
 
 Unit test results on a Linux system will look like this:
 
