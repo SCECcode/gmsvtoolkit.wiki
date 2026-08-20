@@ -1,4 +1,4 @@
-The GMSV Toolkit includes several tools from the Broadband Platform that can be used for metrics computation. Each tool supports both a command-line interface for individual file processing and programmatic integration via a Python API. 
+The GMSV Toolkit includes several tools from the Broadband Platform that can be used for metrics computation. Each tool supports both a command-line interface for individual file processing and programmatic integration via a Python API.
 
 ## rotdxx.py
 
