@@ -39,7 +39,7 @@ The 'rotdxx.py' module can process
 
 Here is an example for calling the 'rotdxx.py' module from the command-line:
 
-```
+```bash
 $ rotdxx.py --station-list nr_v19_06_2_3_stations.stl --input-dir bbp_results --output-dir sims_processed
 ```
 
@@ -84,7 +84,7 @@ Users can specify one or more sets of input files at a time using the '--labels'
 
 Here is an example on how to run this module from the command-line:
 
-```
+```bash
 $ fas.py --station-list nr_v19_06_2_3_stations.stl --output-dir fas_output --labels 2354660,obs bbp_results obs_data
 ```
 
@@ -125,7 +125,7 @@ The module will loop through the stations included in the STATION_LIST and look 
 
 As an example, users can call the rzz2015.py module:
 
-```
+```bash
 $ rzz2015.py --comp-label NR --station-list nr_v19_06_2.stl --sims-dir bbp_results --obs-dir obs_data  --output-dir rzz2015_output --output-file rzz2015.NR.txt
 ```
 
@@ -162,7 +162,7 @@ options:
 
 Below is an example on how to call the 'calc_gmpe.py' code:
 
-```
+```bash
 $ calc_gmpe.py --gmpe-group nga-west2 --output-dir gmpe_output --src-file nr_v20_07_1.src --station-list nr_v19_06_2.stl
 ```
 
