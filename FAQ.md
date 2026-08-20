@@ -8,7 +8,8 @@
 
 * I have compiled my FFTW libraries, but I still cannot get the GMSV Toolkit to compile on my system. What should I do?
   * It is likely the compiler is not able to find the libraries that you compiled. You can use the following commands to tell the GMSV Toolkit makefiles know where to look for them:
-  ```
+  
+  ```bash
     export FFTW_INCDIR=/home/sarah/fftw-3.3.8/include
     export FFTW_LIBDIR=/home/sarah/fftw-3.3.8/lib
   ```

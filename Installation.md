@@ -25,7 +25,7 @@ To install the GMSV Toolkit on your computer, please follow these steps:
 
 * Create a directory on your computer where you want all GMSV Toolkit packages to be installed:
 
-```
+```bash
   $ cd /home/sarah
   $ mkdir gmsvtoolkit
   $ cd /home/sarah/gmsvtoolkit
@@ -40,7 +40,7 @@ As mentioned above, one option to obtain the GMSV Toolkit source distribution is
 * Download the .tar.gz file from GitHub's releases page into the recently-created directory
 * Uncompress the downloaded file
 
-```
+```bash
   $ tar -xzf gmsvtoolkit-26.8.0.tar.gz
 ```
 
@@ -50,20 +50,20 @@ As mentioned above, one option to obtain the GMSV Toolkit source distribution is
 
 Another option is for users to clone the GMSV Toolkit repository from GitHub using the following command:
 
-```
+```bash
  $ git clone https://github.com/SCECcode/gmsvtoolkit.git gmsvtoolkit-26.8.0
 ```
 
 Either way, after one of the steps above users should have the GMSV Toolkit source distribution downloaded into their computers. Then, the next steps are:
 
-```
+```bash
   $ cd gmsvtoolkit-26.8.0/gmsvtoolkit/src
   $ make
 ```
 
 The commands above will compile the codes in the GMSV Toolkit source distribution. Please refer to the [FAQ page](./FAQ) if you have issues compiling the GMSV Toolkit software on your system. You will also need to set up the GMSVTOOLKIT_DIR environment variable so that it points to the root folder in the gmsvtoolkit package. This is the folder that has all the other software modules, like metrics, stats, plots, etc. You can set it up by using a command like:
 
-```
+```bash
  $ export GMSVTOOLKIT_DIR=/home/sarah/gmsvtoolkit-26.8.0/gmsvtoolkit
  $ export PYTHONPATH=$GMSVTOOLKIT_DIR:$PYTHONPATH
 ```
@@ -75,8 +75,8 @@ After installing the GMSV Toolkit on their systems, users should confirm the cod
 
 The latest release of the GMSV Toolkit is also available as a Docker image. The dockerized version of this software can be retrieved from SCEC's Dockerhub this way:
 
-<pre>
+```bash
 $ docker run -p 8888:8888 sceccode/gmsvtoolkit_jupyter:latest
-</pre>
+```
 
 Once you start the container, point your web browser to the URL provided by the 'docker run' command above. You should see two Jupyter notebooks, one containing the workflow for PSA metric calculations and comparisons and one for FAS. Please select one of the notebooks and start interacting with the GMSV Toolkit codes.

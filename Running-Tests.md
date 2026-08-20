@@ -4,13 +4,13 @@ The GMSV Toolkit includes a set of Unit Tests that are designed to check the fun
 
 In order to run the unit tests, users should go to the tests directory (which should be found at $GMSVTOOLKIT_DIR/tests), for example:
 
-```
+```bash
  $ cd /home/sarah/gmsvtoolkit/tests
 ```
 
 You can run the Unit tests with the following command:
 
-```
+```bash
  $ ./UnitTests.py
 ```
 
