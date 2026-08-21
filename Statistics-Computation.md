@@ -1,4 +1,4 @@
-The GMSV Toolkit includes several tools from the Broadband Platform that can be used for computing statistics from data across several stations. The output of several of these tools can later be used to generate Goodness-of-Fit (GoF) plots. Each tool supports both a command-line interface for individual file processing and programmatic integration via a Python API. 
+The GMSV Toolkit includes several tools from the Broadband Platform that can be used for computing statistics from data across several stations. The output of several of these tools can later be used to generate [Goodness-of-Fit (GoF) plots](./Plotting). Each tool supports both a command-line interface for individual file processing and programmatic integration via a Python API.
 
 ## psa_gof.py
 
