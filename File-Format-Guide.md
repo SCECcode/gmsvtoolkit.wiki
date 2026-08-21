@@ -151,3 +151,47 @@ Below is a sample time series (BBP) file:
 In the BBP file, lines beginning with a '%' or '#' are considered comments and should be ignored. The comment section at the top of the file contains useful information about the BBP file. For example, it includes the station name corresponding to the data, as well as the number of points in the file and the DT used in the simulation.
 
 The rest of the file is organized in 4 columns containing the actual time series data. As indicated in the file's header, the first column corresponds to the timestamp (in seconds), and the last 3 columns correspond to the 3 components - 2 horizontals (north/south and east/west), and 1 vertical (up/down). For a velocity time history, the units indicated at the top of the file will be cm/s and for an acceleration time history, they will be cm/s/s. Each line in the file corresponds to a data point, spaced DT seconds apart from the next point.
+
+### Fourier Amplitude Spectra (FAS) file
+
+Below is a sample FAS file:
+
+```
+# Freq(Hz)      FAS H1 (cm/s/s)      FAS H2 (cm/s/s)      EAS (cm/s/s)
+0.0000000E+00   7.1547358E-02   2.5824646E-03   2.5628468E-03
+3.8146973E-04   7.1543992E-02   1.3416049E-02   2.6492666E-03
+7.6293945E-04   7.1647310E-02   2.6703054E-02   2.9231951E-03
+1.1444092E-03   7.2187580E-02   4.0548972E-02   3.4276329E-03
+1.5258789E-03   7.3671870E-02   5.5085082E-02   4.2309553E-03
+1.9073486E-03   7.6693394E-02   7.0445042E-02   5.4221903E-03
+2.2888184E-03   8.1790123E-02   8.6718091E-02   7.1048258E-03
+2.6702881E-03   8.9303394E-02   1.0394219E-01   9.3895372E-03
+3.0517578E-03   9.9311881E-02   1.2210545E-01   1.2386296E-02
+3.4332275E-03   1.1166497E-01   1.4115118E-01   1.6196360E-02
+3.8146973E-03   1.2606879E-01   1.6098450E-01   2.0904674E-02
+...
+```
+
+The file consists of four columns. The first one contains frequencies (Hz). The next three columns contain FAS data for each of the two horizontal components and the Effective Amplitude Spectra (all in cm/s/s). This file is produced by the fas.py package and used by the plot_fas.py and fas_eas_gof.py modules.
+
+### Smoothed Effective Amplitude Spectra (SEAS) file
+
+Below is a sample SEAS file:
+
+```
+# Freq(Hz)      Smoothed EAS (cm/s/s) b=188.5000
+1.3182570E-02   5.9983180E-01
+1.3489630E-02   6.1136708E-01
+1.3803850E-02   6.2708670E-01
+1.4125380E-02   6.4597593E-01
+1.4454400E-02   6.6619743E-01
+1.4791090E-02   6.8676520E-01
+1.5135620E-02   7.0760806E-01
+1.5488170E-02   7.2923004E-01
+1.5848932E-02   7.5204527E-01
+1.6218101E-02   7.7610033E-01
+1.6595870E-02   8.0118768E-01
+...
+```
+
+The file consists of two columns, one containing frequencies (Hz), and a second column containing the SEAS data (cm/s/s). This file is produced by the fas.py package and used by the plot_seas.py and fas_seas_gof.py modules.
