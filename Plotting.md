@@ -699,3 +699,4 @@ $ plot_gmpe_gof.py --station-list bbp_inputs/nr_v19_06_2.stl --gmpe-group nga-we
 
 The resulting Goodness-of-Fit (GoF) plot is shown below:
 
+![GMPE Goodness-of-Fit Plot](./images/gof-obs-GMPE_r0-all-rd50.png)
