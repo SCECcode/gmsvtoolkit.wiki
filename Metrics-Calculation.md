@@ -45,7 +45,19 @@ $ rotdxx.py --station-list nr_v19_06_2_3_stations.stl --input-dir bbp_results --
 
 The command above will calculate RotD50 (default mode) for each acceleration timeseries in the station list. The module will look for the acceleration files in the 'bbp_results' folder and will output the '.rd50' files in the 'sims_processed' folder.
 
-Per-station results from the 'rotdxx.py' module can be plotted using the 'plot_rotdxx.py' module. Results can also be aggregated using the 'psa_gof.py' module, and used to generate a PSA Goodness-of-Fit plot, as described in the [PSA and FAS Workflows page](./PSA-and-FAS-Workflows).
+Here is how to do the same thing using the Python API:
+
+```python
+# Import rotdxx module
+from metrics import rotdxx
+rotdxx_obj = rotdxx.RotDXX(mode="rotd50")
+
+# Call run_station_mode, which will process the
+# entire station list file
+rotdxx_obj.run_station_mode("nr_v19_06_2_3_stations.stl", "bbp_results", "sims_processed", verbose=True)
+```
+
+Per-station results from the 'rotdxx.py' module can be plotted using the 'plot_rotdxx.py' module in the [plots package](./Plotting). Results can also be aggregated using the 'psa_gof.py' module in the [stats package](./Statistics-Computation), and used to generate a PSA Goodness-of-Fit plot, as described in the [PSA and FAS Workflows page](./PSA-and-FAS-Workflows).
 
 ## fas.py
 
@@ -85,12 +97,29 @@ Users can specify one or more sets of input files at a time using the '--labels'
 Here is an example on how to run this module from the command-line:
 
 ```bash
-$ fas.py --station-list nr_v19_06_2_3_stations.stl --output-dir fas_output --labels 2354660,obs bbp_results obs_data
+$ fas.py --station-list nr_v19_06_2_stations.stl --output-dir fas_output --labels 2354660,obs bbp_results obs_data
 ```
 
 In the example above, the 'fas.py' module will calculate FAS, EAS, and Smoothed EAS (SEAS) for each of the stations in the provided station list. The user specified two sets of timeseries, labeled '2354660' and 'obs', and a corresponding set of two input folder where the acceleration timeseries for these two data sets are located.
 
-Per-station results from the 'fas.py' module can be plotted using the 'plot_fas.py' module, and can be compared against other data with the 'plot_fas_comparison.py' module. Results can also be aggregated using the 'fas_eas_gof.py' and 'fas_seas_gof.py' modules, and used to generate FAS Goodness-of-Fit plots, as described in the [PSA and FAS Workflows page](./PSA-and-FAS-Workflows).
+Here is how to do the same thing using the Python API:
+
+```python
+# Import the fas module
+from metrics import fas
+fas_obj = fas.FAS()
+
+fas_input_dirs = ["bbp_results", "obs_data"]
+fas_labels = ["2354660", "obs"]
+output_dir = "fas_output"
+
+# Call the run_fas_seas method to calculate FAS
+# for all stations in the station list, we provide
+# a set of labels and corresponding input folders
+fas_obj.run_fas_seas("nr_v19_06_2_stations.stl ", fas_input_dirs, fas_labels, output_dir, verbose=True)
+```
+
+Per-station results from the 'fas.py' module can be plotted using the 'plot_fas.py' module, and can be compared against other data with the 'plot_fas_comparison.py' module, both in the [plots package](./Plotting). Results can also be aggregated using the 'fas_eas_gof.py' and 'fas_seas_gof.py' modules, available in the [stats package](./Statistics-Computation), and used to generate FAS Goodness-of-Fit plots, as described in the [PSA and FAS Workflows page](./PSA-and-FAS-Workflows).
 
 ## rzz2015.py
 
@@ -130,6 +159,19 @@ $ rzz2015.py --comp-label NR --station-list nr_v19_06_2.stl --sims-dir bbp_resul
 ```
 
 The command above will create a comparison for each station in the station list for the simulated data in the 'bbp_results' folder against the recorded data in the 'obs_data' folder. Plots will be generated in the 'rzz2015_output' folder with the 'NR' comparison label. The 'rzz2015.NR.txt' output file is a csv file containing the RZZ results for all stations.
+
+Here is how to do the same thing using the Python API:
+
+```python
+# Import rzz2015 module
+from metrics import rzz2015
+rzz2015_obj = rzz2015.RZZ2015()
+
+# Call the run_rzz2015 method to generate the
+# RZZ2015 metrics for all stations in the provided
+# station list file
+rzz2015_obj.run_rzz2015("nr_v19_06_2.stl", "NR", "bbp_results", "obs_data", "rzz2015_output/rzz2015.NR.txt", verbose=True)
+```
 
 A sample plot is shown below.
 
@@ -181,7 +223,25 @@ The command above will calculate the GMM from the 'NGA-West 2' set and will crea
 ...
 ```
 
-Per-station results from the 'calc_gmpe.py' module can be plotted using the 'plot_gmpe.py' module. Results can also be aggregated using the 'gmpe_gof.py' module, and used to generate a PSA GMPE Goodness-of-Fit plot.
+Here is how to do the same using the Python API:
+
+```python
+# Import the calc_gmpe module
+from metrics import calc_gmpe
+calc_gmpe_obj = calc_gmpe.CalculateGMPE()
+
+# Set up inputs
+station_file = "nr_v19_06_2.stl"
+src_file = "nr_v20_07_1.src"
+gmpe_group = "nga-west2"
+output_dir = "gmpe_output"
+
+# Call the run station_mode method to calculate
+# GMPE values for all locations from our station list
+calc_gmpe_obj.run_station_mode(station_file, src_file, gmpe_group, output_dir, verbose=True)
+```
+
+Per-station results from the 'calc_gmpe.py' module can be plotted using the 'plot_gmpe.py' module in the [plots package](./Plotting). Results can also be aggregated using the 'gmpe_gof.py' module in the [stats package](./Statistics-Computation), and used to generate a PSA GMPE Goodness-of-Fit plot.
 
   # References
 
