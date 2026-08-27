@@ -1,4 +1,4 @@
-GMSVToolkit Documentation
+GMSV Toolkit Documentation
 
 + [Introduction](./Home)
 + [Installation](./Installation)

@@ -40,7 +40,7 @@ The 'rotdxx.py' module can process
 Here is an example for calling the 'rotdxx.py' module from the command-line:
 
 ```bash
-$ rotdxx.py --station-list nr_v19_06_2_3_stations.stl --input-dir bbp_results --output-dir sims_processed
+$ rotdxx.py --station-list nr_v19_06_2.stl --input-dir bbp_results --output-dir sims_processed
 ```
 
 The command above will calculate RotD50 (default mode) for each acceleration timeseries in the station list. The module will look for the acceleration files in the 'bbp_results' folder and will output the '.rd50' files in the 'sims_processed' folder.
@@ -54,7 +54,7 @@ rotdxx_obj = rotdxx.RotDXX(mode="rotd50")
 
 # Call run_station_mode, which will process the
 # entire station list file
-rotdxx_obj.run_station_mode("nr_v19_06_2_3_stations.stl", "bbp_results", "sims_processed", verbose=True)
+rotdxx_obj.run_station_mode("nr_v19_06_2.stl", "bbp_results", "sims_processed", verbose=True)
 ```
 
 Per-station results from the 'rotdxx.py' module can be plotted using the 'plot_rotdxx.py' module in the [plots package](./Plotting). Results can also be aggregated using the 'psa_gof.py' module in the [stats package](./Statistics-Computation), and used to generate a PSA Goodness-of-Fit plot, as described in the [PSA and FAS Workflows page](./PSA-and-FAS-Workflows).
@@ -97,7 +97,7 @@ Users can specify one or more sets of input files at a time using the '--labels'
 Here is an example on how to run this module from the command-line:
 
 ```bash
-$ fas.py --station-list nr_v19_06_2_stations.stl --output-dir fas_output --labels 2354660,obs bbp_results obs_data
+$ fas.py --station-list nr_v19_06_2.stl --output-dir fas_output --labels 2354660,obs bbp_results obs_data
 ```
 
 In the example above, the 'fas.py' module will calculate FAS, EAS, and Smoothed EAS (SEAS) for each of the stations in the provided station list. The user specified two sets of timeseries, labeled '2354660' and 'obs', and a corresponding set of two input folder where the acceleration timeseries for these two data sets are located.
@@ -116,7 +116,7 @@ output_dir = "fas_output"
 # Call the run_fas_seas method to calculate FAS
 # for all stations in the station list, we provide
 # a set of labels and corresponding input folders
-fas_obj.run_fas_seas("nr_v19_06_2_stations.stl ", fas_input_dirs, fas_labels, output_dir, verbose=True)
+fas_obj.run_fas_seas("nr_v19_06_2.stl", fas_input_dirs, fas_labels, output_dir, verbose=True)
 ```
 
 Per-station results from the 'fas.py' module can be plotted using the 'plot_fas.py' module, and can be compared against other data with the 'plot_fas_comparison.py' module, both in the [plots package](./Plotting). Results can also be aggregated using the 'fas_eas_gof.py' and 'fas_seas_gof.py' modules, available in the [stats package](./Statistics-Computation), and used to generate FAS Goodness-of-Fit plots, as described in the [PSA and FAS Workflows page](./PSA-and-FAS-Workflows).
