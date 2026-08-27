@@ -4,7 +4,7 @@ The GMSV Toolkit includes a number of plotting utilities from the Broadband Plat
 
 ## plot_map.py
 
-The plot_map.py script can be used to generate a plot with the earthquake rupture along with the station locations. Users provide a station list and source description files (both described in the [File Format Guide](./File-Format-Guide)).
+The plot_map.py module can be used to generate a plot with the earthquake rupture along with the station locations. Users provide a station list and source description files (both described in the [File Format Guide](./File-Format-Guide)).
 
 Here are the available command-line options:
 
@@ -34,7 +34,24 @@ options:
 In the command below, we provide both a station list and a source description. We also specify the plot title we want and where the output should go.
 
 ```bash
-$ plot_map.py --src-file bbp_inputs/nr_v20_07_1.src --station-list bbp_inputs/nr_v19_06_2.stl --plot-title "Northridge Fault Trace with all Stations" --output-dir output_data --output-file map_all_stations.png
+$ plot_map.py --src-file nr_v20_07_1.src --station-list nr_v19_06_2.stl --plot-title "Northridge Fault Trace with all Stations" --output-dir output_data --output-file map_all_stations.png
+```
+
+The following Python code can be used to produce the same plot:
+
+```python
+# Import plot_map module
+from plots.plot_map import plot_map
+
+# Set up inputs
+plot_title = "Northridge Fault Trace with all Stations"
+output_file = "map_all_stations.png"
+output_dir = "output_data"
+station_file = "nr_v19_06_2.stl"
+src_file = "nr_v20_07_1.src"
+
+# Call plot_map module
+plot_map(station_file, src_file, plot_title, output_dir, output_file=output_file, verbose=True)
 ```
 
 The resulting map is shown in the figure below:
@@ -43,7 +60,7 @@ The resulting map is shown in the figure below:
 
 ## plot_seismograms.py
 
-The plot_seismograms.py script can be used to generate plots of 3 (or 2) component timeseries. Users can plot a single timeseries, or create a timeseries comparison by specifying multiple input files and labels. The code supports genrating acceleration, velocity and displacement plots, and users can specify the plotting range using various command-line options.
+The plot_seismograms.py module can be used to generate plots of 3 (or 2) component timeseries. Users can plot a single timeseries, or create a timeseries comparison by specifying multiple input files and labels. The code supports genrating acceleration, velocity and displacement plots, and users can specify the plotting range using various command-line options.
 
 Here are the available command-line options:
 
@@ -97,10 +114,41 @@ options:
   -q, --quiet           runs in quiet mode, only print error messages
 ```
 
-We can use the plot_seismograms.py script to generate a timeseries comparison plot by specifying multiple inputs. For each input file users need to provide a corresponding label. When running the tool with a single station, users should provide the station id to be used. Here is an example:
+We can use the plot_seismograms.py module to generate a timeseries comparison plot by specifying multiple inputs. For each input file users need to provide a corresponding label. When running the tool with a single station, users should provide the station id to be used. Here is an example:
 
 ```bash
 $ plot_seismograms.py --xmin 0 --xmax 40 --labels Sim,Obs sims_processed/2354660.2001-SCE.acc.bbp obs_proessed/2001-SCE.acc.bbp --station-id 2001-SCE --output-file output_data/2354660.2001-SCE_seis.png
+```
+
+The Python code below can be used to generate the same output:
+
+```python
+# Import the plot_seismograms module
+from plots.plot_seismograms import PlotSeismograms
+
+# Create plotting object, we want to plot 3 components
+plot_seism_obj = PlotSeismograms(n_comp=3)
+
+# Pick station
+station_name = "2001-SCE"
+
+# Select plotting range 0-40 seconds
+xmin = 0.0
+xmax = 40.0
+
+# Pick a plot title and set the output file
+plot_title = "Seismogram comparison for station %s"  % (station_name)
+
+# Input files and labels
+sim_file = "2354660.2001-SCE.acc.bbp"
+obs_file = "2001-SCE.acc.bbp"
+input_files = [sim_file, obs_file]
+labels = ["Sim", "Obs"]
+
+output_plot = "output_data/2354660.2001-SCE_seis.png"
+
+# Generate plot
+plot_seism_obj.plot_single_station(input_files, labels, output_plot, station_name, xmin, xmax, plot_title=plot_title, verbose=True)
 ```
 
 The comparison plot is shown in the figure below:
@@ -155,16 +203,55 @@ options:
   -q, --quiet           runs in quiet mode, only print error messages
 ```
 
-To generate a plot for a single station, users just specify the station id, and optionally, the output file. If no output file is provided, the code will use <COMP_LABEL>_<STATION_ID>_<MODE>.png, (where mode is either 'rotd50' or 'rotd100'). Here's an example:
+To generate a plot for a single station, users just specify the station id, the input RotD50 file, and optionally, the output file. If no output file is provided, the code will use <COMP_LABEL>_<STATION_ID>_<MODE>.png, (where mode is either 'rotd50' or 'rotd100'). Here's an example:
 
 ```bash
-$ plot_rotdxx.py --station-id 2001-SCE --output-file 2001-SCE.rd50 --output-dir output_data
+$ plot_rotdxx.py --station-id 2001-SCE --labels obs  --output-dir output_data 2001-SCE.rd50
+```
+
+The Python code below does the same thing:
+
+```python
+# Import plot_rotdxx module
+import os
+from plots import plot_rotdxx
+plot_rotdxx_obj = plot_rotdxx.PlotRotDXX(mode="rotd50")
+
+# Set up inputs
+station_name = "2001-SCE"
+input_files = ["2001-SCE.rd50"]
+output_dir = "output_data"
+labels = ["obs"]
+
+output_file = os.path.join(output_dir, "2001-SCE_rotd50.png")
+
+# Generate RotD50 plot
+plot_rotdxx_obj.plot_single_station(input_files, labels, output_file, station_name, verbose=True)
 ```
 
 And the command below can be used to generate per-station comparison plots of RotD50 results. For plotting multiple datasets, users should specify a number of input folders and a corresponding number of labels to use. The module will create one comparison plot for each station in the station list.
 
 ```bash
-$ plot_rotdxx.py --station-list bbp_inputs/nr_v19_06_2_stations.stl --comp-label NR_2354660 --labels NR,2354660 --output-dir output_data obs_processed sims_processed
+$ plot_rotdxx.py --station-list nr_v19_06_2.stl --comp-label NR_2354660 --labels NR,2354660 --output-dir output_data obs_processed sims_processed
+```
+
+The Python API code for this is shown below:
+
+```python
+# Import plot_rotdxx module
+import os
+from plots import plot_rotdxx
+plot_rotdxx_obj = plot_rotdxx.PlotRotDXX(mode="rotd50")
+
+# Set up inputs
+station_name = "nr_v19_06_2.stl"
+input_dirs = ["obs_processed", "sims_processed"]
+labels = ["NR", "2354600"]
+output_dir = "output_data"
+comp_label = "NR_2354660"
+
+# Call the plotting code
+plot_rotdxx_obj.plot_station_mode(station_file, input_dirs, labels, output_dir, comp_label, verbose=True)
 ```
 
 The figure below shows the plot for one of the stations:
@@ -214,7 +301,23 @@ options:
 To generate a FAS plot for a single station, users need to specify a station id, and an input file that contains FAS data (see the [File Format Guide](./File-Format-Guide) for more details). To generate plots for multiple stations, users can instead provide a station list (or batch file), and an input folder where the FAS data can be found. The command below shows how to generate FAS plots for all stations in a list:
 
 ```bash
-$ plot_fas.py --station-list bbp_inputs/nr_v19_06_2_stations.stl --output-dir output_data --input-dir input_data --comp-label 2354660
+$ plot_fas.py --station-list nr_v19_06_2.stl --output-dir output_data --input-dir input_data --comp-label 2354660
+```
+
+And below is how to generate the same plots using the Python API:
+
+```python
+# Import plot_fas module
+from plots import plot_fas
+
+# Set up inputs
+station_file = "nr_v19_06_2.stl"
+comp_label = "2354660"
+input_dir = "input_data"
+output_dir = "output_data"
+
+# Generate the FAS plots
+plot_fas.plot_station_list_mode(station_file, input_dir, output_dir, comp_label=comp_label, verbose=True)
 ```
 
 And the figure below shows one of the plots produced by the command above:
@@ -223,7 +326,7 @@ And the figure below shows one of the plots produced by the command above:
 
 ## plot_seas.py
 
-The plot_seas.py module can be used to plot Smoothed Effective Amplitude Sprectra (SEAS) data generated by the fas.py module.
+The plot_seas.py module can be used to plot Smoothed Effective Amplitude Sprectra (SEAS) data generated by the fas.py module in the [metrics package](./Metrics-Calculation).
 
 Here are the available command-line options:
 
@@ -263,6 +366,24 @@ To generate a SEAS plot for a single station, users need to specify a station id
 
 ```bash
 $ plot_seas.py --station-id 2001-SCE --output-dir output_data --comp-label 2354660 --input-seas-file 2354660.2001-SCE.seas.fs.col --input-dir input_data
+```
+
+And below is how to generate the same plot using the Python API:
+
+```python
+# Import the plot_seas module
+import os
+from plots import plot_seas
+
+# Set up inputs
+station_id = "2001-SCE"
+input_dir = "input_data"
+output_dir = "output_data"
+input_file = os.path.join(input_dir, "2354660.2001-SCE.seas.fs.col")
+output_file = os.path.join(output_dir, "2354660.2001-SCE.seas.png")
+
+# Generate plot
+plot_seas.plot_seas_single_station(station_id, output_file, input_seas_file=input_file, verbose=True)
 ```
 
 And the figure below shows the results:
@@ -329,7 +450,24 @@ To generate a FAS comparison plot for a single station, users need to specify a 
 The command below shows how to generate FAS comparison plots for all stations in a list:
 
 ```bash
-$ plot_fas_comparison.py --station-list bbp_inputs/nr_v19_06_2_stations.stl --comp-label NR_2354660 --labels 2354660,obs --output-dir output_data input_sim_fas_data input_obs_fas_data
+$ plot_fas_comparison.py --station-list nr_v19_06_2.stl --comp-label NR_2354660 --labels 2354660,obs --output-dir output_data input_sim_fas_data input_obs_fas_data
+```
+
+The following Python code will generate the same plots:
+
+```python
+# Import the plot_fas_comparison module
+from plots import plot_fas_comparison
+
+# Set up inputs
+station_file = "nr_v19_06_2.stl"
+input_dirs = ["input_sim_fas_data", "input_obs_fas_data"]
+labels = ["2354660", "obs"]
+output_dir = "output_data"
+comp_label = "NR_2354660"
+
+# Generate plot
+plot_fas_comparison.plot_station_list_mode(station_file, input_dirs, labels, output_dir, comp_label=comp_label, verbose=True)
 ```
 
 And the figure below shows the result for one of the stations:
@@ -380,7 +518,24 @@ The module can generate a plot for a single station, or go through a station lis
 When generating a plot for a single station, users will need to provide a station id and (optionally) an output file. If no output file is provided, the module will generate a plot using the <COMP_LABEL>_<RUN_PREFIX>_<STATION_ID>_gmpe.png format. When genreating plots for several stations, users can specify a station list, as in the example below:
 
 ```bash
-$ plot_gmpe.py --gmpe-group nga-west2 --station-list bbp_inputs/nr_v19_06_2.stl --output-dir gmpe_plots_output --gmpe-dir gmpe_data_input --comp-dir obs_data --comp-label NR-GMPE
+$ plot_gmpe.py --gmpe-group nga-west2 --station-list nr_v19_06_2.stl --output-dir gmpe_plots_output --gmpe-dir gmpe_data_input --comp-dir obs_data --comp-label NR-GMPE
+```
+
+Here is how to generate the same plots using the Python API:
+```python
+# Import plot_gmpe module
+from plots import plot_gmpe
+
+# Set up inputs
+station_file = "nr_v19_06_2.stl"
+gmpe_group = "nga-west2"
+comp_label = "NR-GMPE"
+gmpe_dir = "gmpe_data_input"
+comp_dir = "obs_data"
+output_dir = "gmpe_plots_output"
+
+# Generate plot
+plot_gmpe.run_station_mode(station_file, gmpe_dir, comp_dir, output_dir, gmpe_group, comp_label, verbose=True)
 ```
 
 And the figure below shows the result for one of the stations:
@@ -393,7 +548,7 @@ The PSA Goodness-of-Fit plots show the comparison of the PSA data from two diffe
 
 ## plot_psa_gof.py
 
-The plot_psa_gof.py module plots the results calculated by the psa_gof.py module in the stats package.
+The plot_psa_gof.py module plots the results calculated by the psa_gof.py module in the [stats package](./Statistics-Computation).
 
 Here are the available command-line options:
 
@@ -437,15 +592,32 @@ The --comp-label argument should match what was used in the psa_gof.py module, a
 $ plot_psa_gof.py --comp-label NR_2354660 --max-cutoff 120 --plot-title "GoF Comparison between NR and simulation 2354660" --output-dir gof_plot_output --input-dir output_psa_data
 ```
 
+The following Python code will generate the same GoF plot:
+
+```python
+# Import plot_psa_gof module
+from plots import plot_psa_gof
+
+# Set up inputs
+max_cutoff = 120
+comp_label = "NR_2354660"
+plot_title = "GoF Comparison between NR and simulation 2354660"
+input_dir = "output_psa_data"
+output_dir = "gof_plot_output"
+
+# Generate GoF plot
+plot_psa_gof.plot_psa_gof(input_dir, output_dir, plot_title, comp_label, max_cutoff=max_cutoff, verbose=True)
+```
+
 The resulting Goodness-of-Fit (GoF) plot is shown below:
 
 ![PSA Gof Plot](./images/gof-NR_2354660_r0-120-rd50.png)
 
-The top subplot shows the RotD50 comparison, while the bottom two subplots show the comparison of the two horizonatal components.
+The top subplot shows the RotD50 comparison, while the bottom two subplots show the comparison of the two horizontal components.
 
 ## plot_dist_gof.py
 
-The plot_dist_gof.py module plots the results calculated by the psa_gof.py module in the stats package.
+The plot_dist_gof.py module plots the results calculated by the psa_gof.py module in the [stats package](./Statistics-Computation).
 
 Here are the available command-line options:
 
@@ -476,6 +648,23 @@ The --comp-label argument should match what was used in the psa_gof.py module, a
 $ plot_dist_gof.py --comp-label NR_2354660 --output-dir gof_plot_output --input-dir output_psa_data --rotd50 --plot-title "GoF Comparison between NR and simulation 2354660"
 ```
 
+The following Python code will generate the same GoF plots:
+
+```python
+# Import plot_dist_gof module
+from plots import plot_dist_gof
+
+# Set up inputs
+plot_mode = "rd50"
+comp_label = "NR_2354660"
+plot_title = "GoF Comparison between NR and simulation 2354660"
+input_dir = "output_psa_data"
+output_dir = "gof_plot_output"
+
+# Generate GoF plots
+plot_dist_gof.plot_dist_gof(input_dir, output_dir, comp_label, plot_mode, plot_title=plot_title, verbose=True)
+```
+
 The resulting Goodness-of-Fit (GoF) plots are shown below. Note that the plot_dist_gof.py module produces two separate plots with the same data: one using linear distance and another one using log.
 
 ![PSA Linear Distance GoF Plot](./images/gof-dist-linear-NR_2354660-rotd50.png)
@@ -484,7 +673,7 @@ The resulting Goodness-of-Fit (GoF) plots are shown below. Note that the plot_di
 
 ## plot_map_gof.py
 
-The plot_map_gof.py module plots the results calculated by the psa_gof.py module in the stats package.
+The plot_map_gof.py module plots the results calculated by the psa_gof.py module in the [stats package](./Statistics-Computation).
 
 Here are the available command-line options:
 
@@ -517,7 +706,26 @@ options:
 The --comp-label argument should match what was used in the psa_gof.py module, and the --input-dir should specify where the output from that module can be located. Here is an example on how to call the plot_map_gof.py module:
 
 ```bash
-$ plot_map_gof.py --comp-label NR_2354660 --output-dir gof_plot_output --input-dir output_psa_data --rotd50 --plot-title "GoF Comparison between NR and simulation 2354660" --src-file bbp_inputs/nr_v20_07_1.src --station-list bbp_inputs/nr_v19_06_2.stl
+$ plot_map_gof.py --comp-label NR_2354660 --output-dir gof_plot_output --input-dir output_psa_data --rotd50 --plot-title "GoF Comparison between NR and simulation 2354660" --src-file nr_v20_07_1.src --station-list nr_v19_06_2.stl
+```
+
+The following Python code will generate the same GoF plot:
+
+```python
+# Import plot_map_gof module
+from plots import plot_map_gof
+
+# Set up inputs
+station_file = "nr_v19_06_2.stl"
+src_file = "nr_v20_07_1.src"
+plot_mode = "rd50"
+comp_label = "NR_2354660"
+plot_title = "GoF Comparison between NR and simulation 2354660"
+input_dir = "output_psa_data"
+output_dir = "gof_plot_output"
+
+# Generate GoF plot
+plot_map_gof.plot_map_gof(input_dir, output_dir, comp_label, plot_mode, src_file, station_file, plot_title=plot_title, verbose=True)
 ```
 
 The resulting Goodness-of-Fit (GoF) plot is shown below:
@@ -526,7 +734,7 @@ The resulting Goodness-of-Fit (GoF) plot is shown below:
 
 ## plot_vs30_gof.py
 
-The plot_vs30_gof.py module plots the results calculated by the psa_gof.py module in the stats package.
+The plot_vs30_gof.py module plots the results calculated by the psa_gof.py module in the [stats package](./Statistics-Computation).
 
 Here are the available command-line options:
 
@@ -557,6 +765,25 @@ The --comp-label argument should match what was used in the psa_gof.py module, a
 $ plot_vs30_gof.py --comp-label NR_2354660 --output-dir gof_plot_output --input-dir output_psa_data --rotd50 --plot-title "GoF Comparison between NR and simulation 2354660"
 ```
 
+The following Python code will generate the same GoF plot:
+
+```python
+# Import plot_vs30_gof module
+from plots import plot_vs30_gof
+
+# Set up inputs
+station_file = "nr_v19_06_2.stl"
+src_file = "nr_v20_07_1.src"
+plot_mode = "rd50"
+comp_label = "NR_2354660"
+plot_title = "GoF Comparison between NR and simulation 2354660"
+input_dir = "output_psa_data"
+output_dir = "gof_plot_output"
+
+# Generate GoF plot
+plot_vs30_gof.plot_vs30_gof(input_dir, output_dir, comp_label, plot_mode, plot_title=plot_title, verbose=True)
+```
+
 The resulting Goodness-of-Fit (GoF) plot is shown below:
 
 ![PSA Vs30 Gof Plot](./images/gof-vs30-NR_2354660-rotd50.png)
@@ -567,7 +794,7 @@ The FAS Goodness-of-Fit plots show the comparison of the FAS/EAS and FAS/SEAS da
 
 ## plot_fas_eas_gof.py
 
-The plot_fas_eas_gof.py module plots the results calculated by the fas_eas_gof.py module in the stats package.
+The plot_fas_eas_gof.py module plots the results calculated by the fas_eas_gof.py module in the [stats package](./Statistics-Computation).
 
 Here are the available command-line options:
 
@@ -592,7 +819,7 @@ options:
                         adds vertical line at this low frequency corner
   --high-freq, --hf HFREQ
                         adds vertical line at this high frequency corner
-  --method METHOD       specify simulation method (for both low and high freq lines
+  --method METHOD       specify simulation method (for both low and high freq lines)
   --colorset COLORSET   select colorset [single/combined] default single
   --plot-limit PLOT_LIMIT
                         select GoF plot limit, default=0.01s
@@ -607,13 +834,31 @@ The --comp-label argument should match what was used in the fas_eas_gof.py modul
 $ plot_fas_eas_gof.py --comp-label NR_2354660 --max-cutoff 120 --method gp --input-dir output_fas_data --output-dir gof_plot_output
 ```
 
+And this is how to generate the same plot using the Python API:
+
+```python
+# Import the plot_fas_eas_gof module
+from plots import plot_fas_eas_gof
+
+# Set up inputs
+comp_label = "NR_2354660"
+max_cutoff = 120
+method = "gp"
+input_dir = "output_fas_data"
+output_dir = "gof_plot_output"
+
+# Generate plot
+plot_fas_eas_gof.plot_fas_eas_gof(plot_title, comp_label, input_dir, output_dir, max_cutoff=max_cutoff, method=met\
+hod, verbose=True)
+```
+
 The resulting Goodness-of-Fit (GoF) plot is shown below:
 
 ![FAS/EAS GoF Plot](./images/gof-NR_2354660_r0-120-fas-eas.png)
 
 ## plot_fas_seas_gof.py
 
-The plot_fas_seas_gof.py module plots the results calculated by the fas_seas_gof.py module in the stats package.
+The plot_fas_seas_gof.py module plots the results calculated by the fas_seas_gof.py module in the [stats package](./Statistics-Computation).
 
 Here are the available command-line options:
 
@@ -638,7 +883,7 @@ options:
                         adds vertical line at this low frequency corner
   --high-freq, --hf HFREQ
                         adds vertical line at this high frequency corner
-  --method METHOD       specify simulation method (for both low and high freq lines
+  --method METHOD       specify simulation method (for both low and high freq lines)
   --colorset COLORSET   select colorset [single/combined] default single
   --plot-limit PLOT_LIMIT
                         select GoF plot limit, default=0.01s
@@ -653,6 +898,23 @@ The --comp-label argument should match what was used in the fas_seas_gof.py modu
 $ plot_fas_seas_gof.py --comp-label NR_2354660 --max-cutoff 120 --method gp --input-dir output_fas_data --output-dir gof_plot_output
 ```
 
+And this is how to generate the same plot using the Python API:
+
+```python
+# Import the plot_fas_seas_gof module
+from plots import plot_fas_seas_gof
+
+# Set up inputs
+comp_label = "NR_2354660"
+max_cutoff = 120
+method = "gp"
+input_dir = "output_fas_data"
+output_dir = "gof_plot_output"
+
+# Generate plot
+plot_fas_seas_gof.plot_fas_seas_gof(plot_title, comp_label, input_dir, output_dir, max_cutoff=max_cutoff, method=method, verbose=True)
+```
+
 The resulting Goodness-of-Fit (GoF) plot is shown below:
 
 ![FAS/SEAS GoF Plot](./images/gof-NR_2354660_r0-120-fas-seas.png)
@@ -661,7 +923,7 @@ The resulting Goodness-of-Fit (GoF) plot is shown below:
 
 ## plot_gmpe_gof.py
 
-The plot_gmpe_gof.py module plots the results calculated by the gmpe_gof.py module in the stats package.
+The plot_gmpe_gof.py module plots the results calculated by the gmpe_gof.py module in the [stats package](./Statistics-Computation).
 
 Here are the available command-line options:
 
@@ -694,7 +956,24 @@ options:
 The --comp-label argument should match what was used in the gmpe_gof.py module, and the --input-dir should specify where the output from that module can be located. Here is an example on how to call the plot_gmpe_gof.py module:
 
 ```bash
-$ plot_gmpe_gof.py --station-list bbp_inputs/nr_v19_06_2.stl --gmpe-group nga-west2 --output-dir gof_plot_output --input-dir output_gmpe_data --comp-label NR --run-prefix 2354660
+$ plot_gmpe_gof.py --station-list nr_v19_06_2.stl --gmpe-group nga-west2 --output-dir gof_plot_output --input-dir output_gmpe_data --comp-label NR --run-prefix 2354660
+```
+
+And here is how to generate the same plot using the Python API:
+
+```python
+# Import the plot_gmpe_gof module
+from plots import plot_gmpe_gof
+
+# Set up inputs
+station_file = "nr_v19_06_2.stl"
+gmpe_group = "ga-west2"
+comp_label = "NR"
+run_prefix = "2354660"
+plot_title = "GoF Comparison between GMMs and Northridge Data"
+
+# Generate the GoF plot
+plot_gmpe_gof.plot_gmpe_gof(station_file, gmpe_group, comp_label, plot_title, input_dir, output_dir, run_prefix=run_prefix, verbose=True)
 ```
 
 The resulting Goodness-of-Fit (GoF) plot is shown below:
